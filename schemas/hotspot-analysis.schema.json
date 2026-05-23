@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://disaster-signalkit.example/schemas/hotspot-analysis.schema.json",
+  "title": "HotspotAnalysis",
+  "description": "熱區與風險分析結果 v1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["meta", "cells"],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "generated_at",
+        "scoring_rules_version",
+        "grid_size_m",
+        "report_count",
+        "cell_count",
+        "hotspot_count"
+      ],
+      "properties": {
+        "schema_version": { "type": "string" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "scoring_rules_version": { "type": "string" },
+        "grid_size_m": { "type": "number", "minimum": 50, "maximum": 5000 },
+        "report_count": { "type": "integer", "minimum": 0 },
+        "cell_count": { "type": "integer", "minimum": 0 },
+        "hotspot_count": { "type": "integer", "minimum": 0 },
+        "source": { "type": "string" }
+      }
+    },
+    "cells": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/HotspotCell" }
+    }
+  },
+  "$defs": {
+    "HotspotCell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cell_id",
+        "center_lat",
+        "center_lon",
+        "report_count",
+        "avg_severity",
+        "hazard_types",
+        "all_needs",
+        "severity_score",
+        "report_density_score",
+        "need_intensity_score",
+        "freshness_score",
+        "risk_score",
+        "risk_level",
+        "is_hotspot"
+      ],
+      "properties": {
+        "cell_id": { "type": "string" },
+        "center_lat": { "type": "number" },
+        "center_lon": { "type": "number" },
+        "report_count": { "type": "integer", "minimum": 0 },
+        "avg_severity": { "type": "number" },
+        "hazard_types": { "type": "array", "items": { "type": "string" } },
+        "all_needs": { "type": "array", "items": { "type": "string" } },
+        "severity_score": { "type": "number" },
+        "report_density_score": { "type": "number" },
+        "need_intensity_score": { "type": "number" },
+        "freshness_score": { "type": "number" },
+        "risk_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "risk_level": {
+          "type": "string",
+          "enum": ["green", "yellow", "orange", "red"]
+        },
+        "is_hotspot": { "type": "boolean" },
+        "report_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+report_id,reported_at,latitude,longitude,hazard_type,severity,needs,description,reporter_role,status
+HLA-001,2025-09-23 06:30,23.6552,121.3985,flood,5,water|rescue|shelter,馬太鞍溪堰塞湖溢流致下游道路淹水需撤離,field_staff,open
+HLA-002,2025-09-23 06:45,23.6560,121.3992,flood,4,water|food|information,光復鄉馬太鞍部落積水居民無法外出,volunteer,open
+HLA-003,2025-09-23 07:10,23.6548,121.3978,landslide,5,rescue|road_clearance|medical,馬太鞍溪畔道路坍方車輛受困,field_staff,open
+HLA-004,2025-09-23 07:25,23.6695,121.4218,flood,4,shelter|water|medical,光復鄉區域地下道積水長者需協助,volunteer,open
+HLA-005,2025-09-23 07:40,23.6702,121.4225,flood,3,food|water,光復鄉臨時安置點飲用水不足,citizen,open
+HLA-006,2025-09-23 08:00,23.6555,121.3990,road_blocked,4,road_clearance|rescue,馬太鞍溪橋附近道路中斷僅能步行,field_staff,open
+HLA-007,2025-09-23 08:15,23.6572,121.4001,communication_outage,3,communication|information,光復鄉行動基地台訊號中斷,volunteer,open
+HLA-008,2025-09-23 08:30,23.6688,121.4210,landslide,4,road_clearance|equipment,光復鄉產業道路落石需清運,field_staff,open
+HLA-009,2025-09-23 09:00,23.7148,121.2965,flood,4,water|shelter|food,萬榮鄉低窪區積水需沙包與抽水,volunteer,open
+HLA-010,2025-09-23 09:20,23.7155,121.2972,flood,3,medical|water,萬榮鄉避難所慢性病患者用藥需求,field_staff,open
+HLA-011,2025-09-23 09:45,23.7438,121.4505,landslide,3,road_clearance|information,鳳林鎮山區道路落石影響通行,citizen,open
+HLA-012,2025-09-23 10:00,23.7445,121.4512,shelter,4,shelter|food|water,鳳林鎮臨時收容所需物資補給,volunteer,open
+HLA-013,2025-09-23 10:20,23.6568,121.3998,flood,5,medical|rescue|water,馬太鞍溪下游淹水待救護車無法進入,field_staff,open
+HLA-014,2025-09-23 10:35,23.6690,121.4215,medical,4,medical|communication,光復鄉簡易醫療站需藥品與通訊設備,volunteer,open
+HLA-015,2025-09-23 11:00,23.7160,121.2980,communication_outage,2,communication|information,萬榮鄉部分地區無法聯外,citizen,open
+HLA-016,2025-09-23 11:30,23.6550,121.3988,flood,4,water|food|rescue,馬太鞍溪堰塞湖災區持續淹水需人力,field_staff,open

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DisasterSignalKit — Demo Viewer</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>DisasterSignalKit Demo Viewer</h1>
+      <p class="tagline">
+        防災通報標準化與風險熱區分析<strong>元件</strong>之展示層：讀取 CLI 產出之
+        JSON／GeoJSON／CSV，協助理解通報彙整、熱區分布與支援優先順序參考。
+      </p>
+      <p class="scenario">示範情境：2025 年 9 月花蓮馬太鞍溪堰塞湖災害（模擬通報資料）</p>
+      <span class="badge">資料來源：output/ · Visualization / Demo Layer</span>
+    </header>
+
+    <main>
+      <aside class="disclaimer" role="note">
+        <strong>限制聲明</strong>：本畫面為 MVP Demo Viewer，分析結果僅供資料整理與支援優先順序參考，
+        <strong>不代表官方災情判定</strong>，亦不構成派工或撤離指令。核心分析由 CLI／API 與透明 Lite Rule 完成。
+      </aside>
+      <div id="error-banner" class="alert hidden" role="alert"></div>
+      <p id="meta-line" class="meta-line"></p>
+
+      <section class="cards" id="summary-cards" aria-label="摘要指標"></section>
+
+      <section class="charts">
+        <div class="chart-box">
+          <h2>風險等級分布（grid cells）</h2>
+          <div class="chart-wrap">
+            <canvas id="chart-risk-level"></canvas>
+          </div>
+        </div>
+        <div class="chart-box">
+          <h2>災害類型分布（通報筆數）</h2>
+          <div class="chart-wrap">
+            <canvas id="chart-hazard-type"></canvas>
+          </div>
+        </div>
+        <div class="chart-box">
+          <h2>需求類型分布（通報 needs 次數）</h2>
+          <div class="chart-wrap">
+            <canvas id="chart-needs"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-section">
+        <h2>熱區地圖（Leaflet · hotspots.geojson）</h2>
+        <div id="map"></div>
+      </section>
+
+      <section class="table-section">
+        <h2>Grid Cell 熱區表</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>priority_rank</th>
+                <th>cell_id</th>
+                <th>risk_level</th>
+                <th>risk_score</th>
+                <th>report_count</th>
+                <th>avg_severity</th>
+                <th>hazard_types</th>
+                <th>all_needs</th>
+                <th>is_hotspot</th>
+              </tr>
+            </thead>
+            <tbody id="hotspot-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <p>
+          本頁面為靜態展示，不執行分析、不連線資料庫。請先執行 CLI demo 產生 output/，並以
+          <code>python -m http.server 8080</code> 啟動後開啟本頁（避免 file:// CORS 限制）。
+        </p>
+        <p>risk_score 由透明 Lite Rule 計算，僅供參考排序，不代表官方災區認定。</p>
+      </footer>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="app.js"></script>
+  </body>
+</html>
