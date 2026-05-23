@@ -263,7 +263,7 @@ DisasterSignalKit/
 
 ### IP protection notice
 
-本公開儲存庫**不包含、不依賴、不揭露**任何 **Flex.EntropyKernel** 系統資產。除本段聲明外，程式碼與架構文件不應出現該系統或相關識別性名稱。
+本公開儲存庫**不包含、不依賴、不揭露**任何第三方專有商用系統之原始碼、介面、命名空間、專案結構或二進位產物。本專案為 Clean-room 獨立實作，詳見 [docs/PUBLIC_REPO_SECURITY.md](docs/PUBLIC_REPO_SECURITY.md)。
 
 ## Limitations
 

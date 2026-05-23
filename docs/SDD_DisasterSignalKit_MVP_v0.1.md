@@ -649,7 +649,7 @@ DisasterSignalKit 為獨立開源的防災資料標準化與熱區分析元件�
 
 DisasterSignalKit is an independent open-source civic-tech component for disaster report standardization and hotspot analysis. This repository does not include, depend on, or expose any proprietary DLL, commercial source code, private algorithm, internal model, or commercial implementation. All scoring logic is independently implemented as simple, transparent, and explainable rules for a disaster response MVP.
 
-> README「IP protection notice」可提及 **Flex.EntropyKernel** **一次**（否定聲明），見 [PUBLIC_REPO_SECURITY.md](./PUBLIC_REPO_SECURITY.md)。
+> 智財否定聲明見 README「IP protection notice」與 [PUBLIC_REPO_SECURITY.md](./PUBLIC_REPO_SECURITY.md)；公開文件不列舉第三方專有產品識別名稱。
 
 ---
 

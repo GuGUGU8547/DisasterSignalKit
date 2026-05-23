@@ -60,31 +60,20 @@ git status
 
 ## 4. 禁止識別性命名（Clean-room）
 
-以下字串**不得**出現在程式碼、測試、架構文件（SDD、IPO 等）中，作為本專案或依賴系統之名稱、模組、介面或架構描述：
+本專案採 **Clean-room** 原則：程式碼、測試與架構文件（SDD、IPO 等）**不得**出現任何第三方專有商用框架或競品之識別名稱、模組、介面、命名空間或架構描述。
 
-| 禁止字 |
-|--------|
-| Flex、EntropyKernel、Entropy、EKDS、GraphValue、SimCore |
-| HeuristicGate、SignalKernel、Diffusion、MathEngine |
-| ATJP、GEL、Governance、Workbench |
+- 具體禁止字清單由專案維護者依競賽／智財規範保管，**不寫入**本公開文件，以避免擴散識別性命名。
+- 公開文件僅以概括性否定聲明說明「不包含、不依賴、不揭露」第三方專有資產（見 README「IP protection notice」）。
 
-### 唯一例外（README 聲明）
-
-`README.md` 的 **IP protection notice** 段落可出現 **Flex.EntropyKernel** **一次**，僅用於說明：
-
-> 本公開儲存庫不包含、不依賴、不揭露任何 Flex.EntropyKernel 系統資產。
-
-除此之外，全 repo 不應再出現上述字串。
-
-### 手動複查指令
+### 手動複查
 
 ```bash
-# 於專案根目錄（排除 .venv）
-rg -i "Flex|EntropyKernel|EKDS|GraphValue|SimCore|HeuristicGate|SignalKernel|Diffusion|MathEngine|ATJP|GEL|Governance|Workbench" \
-  --glob "!.venv/**" .
+# 於專案根目錄（排除 .venv），以維護者保管之禁止清單進行全文搜尋
+# 預期：公開 repo 內無任何列名之第三方專有識別字串
+rg -i "<維護者禁止清單>" --glob "!.venv/**" .
 ```
 
-預期：僅 `README.md` 的 IP 段落含 `Flex.EntropyKernel`。
+提交前應確認搜尋結果為零（或僅命中本節說明性文字如「禁止清單」等中性用語）。
 
 ---
 
